@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Screenshot OCR</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <h1>📸 Screenshot OCR</h1>
+        <p class="subtitle">Extract text from your screenshots</p>
+      </header>
+
+      <div class="instructions" id="instructions">
+        <div class="shortcut-info">
+          <span class="keyboard-key">Ctrl</span> +
+          <span class="keyboard-key">Shift</span> +
+          <span class="keyboard-key">X</span>
+        </div>
+        <p>Press the shortcut to capture your current window</p>
+      </div>
+
+      <div class="content" id="content" style="display: none">
+        <div class="image-section">
+          <h3>Screenshot Preview</h3>
+          <div class="image-container">
+            <img id="screenshot" alt="Captured screenshot" />
+          </div>
+        </div>
+
+        <div class="text-section">
+          <div class="section-header">
+            <h3>Extracted Text</h3>
+            <button id="copyBtn" class="btn btn-copy" disabled>
+              <span class="icon">📋</span> Copy
+            </button>
+          </div>
+
+          <div class="status" id="status">
+            <div class="loader"></div>
+            <p id="statusText">Processing image...</p>
+          </div>
+
+          <textarea
+            id="extractedText"
+            placeholder="Extracted text will appear here..."
+            readonly
+          ></textarea>
+        </div>
+
+        <div class="actions">
+          <button id="newCaptureBtn" class="btn btn-primary">
+            <span class="icon">📸</span> New Capture
+          </button>
+          <button id="clearBtn" class="btn btn-secondary">
+            <span class="icon">🗑️</span> Clear
+          </button>
+        </div>
+      </div>
+
+      <footer>
+        <p class="tip">💡 Tip: Works best with clear, high-contrast text</p>
+      </footer>
+    </div>
+
+    <script src="popup.js"></script>
+  </body>
+</html>
